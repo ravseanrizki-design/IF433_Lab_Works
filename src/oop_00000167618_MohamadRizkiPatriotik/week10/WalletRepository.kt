@@ -10,3 +10,10 @@ class WalletRepository<T> {
     fun getAll(): List<T> = items
 }
 
+interface Named {
+    val name: String
+}
+
+fun <T : Named> WalletRepository<T>.searchByName(keyword: String): List<T> {
+    return getAll().filter { it.name.contains(keyword, ignoreCase = true) }
+}
