@@ -11,4 +11,8 @@ fun runCryptoDashboard() {
 
     val response = ApiResponse("200 OK", coinRepo.getAll())
 
+    println("Status: ${response.status}")
+    response.data.forEach {
+        println("Koin: ${it.name} | Saldo: ${it.balance}"
+    }
 }
