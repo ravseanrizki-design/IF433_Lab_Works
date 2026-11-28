@@ -5,5 +5,8 @@ fun runCryptoDashboard() {
 
     // Step 5 & 6: repository koin + isi data
     val coinRepo = WalletRepository<Coin>()
+    coinRepo.add(Coin("BTC", 0.5))
+    coinRepo.add(Coin("ETH", 3.2))
+    coinRepo.add(Coin("USDT", 1500.0))
 
 }
