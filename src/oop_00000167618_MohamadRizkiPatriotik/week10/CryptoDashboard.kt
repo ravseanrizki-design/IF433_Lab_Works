@@ -23,4 +23,9 @@ fun runCryptoDashboard() {
     txRepo.add(Transaction("TX-002", 250.0))
     txRepo.add(Transaction("TX-003", 12.5))
 
+    println("\n--- Transaksi ---")
+    ApiResponse("200 OK", txRepo.getAll()).data.forEach {
+        println("ID: ${it.id} | Jumlah: ${it.amount}")
+
+    }
 }
