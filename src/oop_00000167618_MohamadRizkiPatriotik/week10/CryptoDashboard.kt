@@ -13,6 +13,14 @@ fun runCryptoDashboard() {
 
     println("Status: ${response.status}")
     response.data.forEach {
-        println("Koin: ${it.name} | Saldo: ${it.balance}"
+        println("Koin: ${it.name} | Saldo: ${it.balance}")
     }
+
+    println("Hasil cari 'et': ${coinRepo.searchByName("et")}")
+
+    val txRepo = WalletRepository<Transaction>()
+    txRepo.add(Transaction("TX-001", 0.1))
+    txRepo.add(Transaction("TX-002", 250.0))
+    txRepo.add(Transaction("TX-003", 12.5))
+
 }
