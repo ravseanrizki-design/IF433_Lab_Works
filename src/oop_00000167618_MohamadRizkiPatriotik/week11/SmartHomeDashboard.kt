@@ -22,11 +22,11 @@ fun runSmartHomeDashboard() {
         homeDevices.add(it)
     }
 
-        val acUnit = run {
-            SmartDevice("Daikin Inverter (Kabel 3x2.5)", "HVAC", false, 800)
-        }
-        homeDevices.add(acUnit)
-        homeDevices.add(SmartDevice("Picolo's Auto Feeder", "Pet Care", true, 10))
+    val acUnit = run {
+        SmartDevice("Daikin Inverter (Kabel 3x2.5)", "HVAC", false, 800)
+    }
+    homeDevices.add(acUnit)
+    homeDevices.add(SmartDevice("Picolo's Auto Feeder", "Pet Care", true, 10))
 
     val searchResult = homeDevices.find { it.category == "Camera" }
     searchResult?.let {
@@ -38,4 +38,7 @@ fun runSmartHomeDashboard() {
         println("Total perangkat terdaftar: ${this.size}")
     }
 
-    }
+    val totalPower = homeDevices.run { sumOf { it.powerLoad } }
+    println("Total daya terpakai: $totalPower Watt")
+
+}
