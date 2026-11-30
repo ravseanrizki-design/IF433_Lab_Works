@@ -33,4 +33,9 @@ fun runSmartHomeDashboard() {
         println(it.diagnose())
     }
 
+    println("\n--- RANGKUMAN ---")
+    with(homeDevices) {
+        println("Total perangkat terdaftar: ${this.size}")
+    }
+
     }
