@@ -7,4 +7,8 @@ fun main() {
 
     val text: String? = null
     println("Apakah null/empty? ${text.isNullOrEmptyCustom()}")
+
+    demoLetRun()
+
+    scopeconfiguration()
 }
