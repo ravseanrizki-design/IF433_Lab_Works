@@ -32,6 +32,9 @@ fun dispenseKibble(requestedGram: Int, availableGram: Int, isJammed: Boolean): I
         } finally {
             println("Siklus pengecekan dispenser pagi selesai.")
         }
-
+        println("\n=== JADWAL MAKAN SORE ===")
+        runCatching {
+            dispenseKibble(requestedGram = 30, availableGram = 1000, isJammed = false)
+        }.onSuccess { newStock ->
     }
 
