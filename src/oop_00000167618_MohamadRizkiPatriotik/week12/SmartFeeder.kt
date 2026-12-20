@@ -24,5 +24,14 @@ fun dispenseKibble(requestedGram: Int, availableGram: Int, isJammed: Boolean): I
                 isJammed = false
             )
 
+            println("Error Hardware: ${e.message}")
+        } catch (e: FoodEmptyException) {
+            println("Error Stok: ${e.message}")
+        } catch (e: Exception) {
+            println("Error Tidak Terduga: ${e.message}")
+        } finally {
+            println("Siklus pengecekan dispenser pagi selesai.")
         }
+
+    }
 
