@@ -1,4 +1,14 @@
 package oop_00000167618_MohamadRizkiPatriotik.week14
 
-class OcpViolation {
+// VIOLATION OCP: tiap diskon baru => class ini harus dimodifikasi
+class DiscountCalculator {
+    fun calculate(price: Double, type: String): Double {
+        return when (type) {
+            "student" -> price * 0.80
+            "member" -> price * 0.85
+            "employee" -> price * 0.70
+            // Setiap ada diskon baru (misal: senior/VIP), class ini harus dimodifikasi!
+            else -> price
+        }
+    }
 }
